@@ -1,0 +1,93 @@
+# Render.com Blueprint for BAZ Marketplace
+# Deploy with: New → Blueprint → Connect GitHub → Select repo
+
+services:
+  # API Service
+  - type: web
+    name: baz-api
+    runtime: docker
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    plan: free
+    region: oregon
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3001"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: baz-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          name: baz-redis
+          type: redis
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: SESSION_COOKIE_NAME
+        value: baz_session
+      - key: SESSION_MAX_AGE
+        value: "2592000"
+      - key: CORS_ORIGIN
+        value: https://baz-web.onrender.com
+      - key: SMS_PROVIDER
+        value: console
+      # S3/Storage (add your Cloudflare R2 credentials)
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_REGION
+        value: auto
+      - key: S3_ACCESS_KEY
+        sync: false
+      - key: S3_SECRET_KEY
+        sync: false
+      - key: S3_BUCKET
+        value: baz-listings
+      - key: S3_PUBLIC_URL
+        sync: false
+    healthCheckPath: /v1/health
+    autoDeploy: true
+
+  # Web Service
+  - type: web
+    name: baz-web
+    runtime: docker
+    dockerfilePath: ./apps/web/Dockerfile
+    dockerContext: .
+    plan: free
+    region: oregon
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: NEXT_PUBLIC_API_URL
+        value: https://baz-api.onrender.com/v1
+      - key: NEXT_PUBLIC_APP_URL
+        value: https://baz-web.onrender.com
+      - key: NEXT_PUBLIC_DEFAULT_LOCALE
+        value: en
+      - key: NEXT_PUBLIC_LOCALES
+        value: en,am
+      - key: NEXT_PUBLIC_ENABLE_DRAFTS
+        value: "true"
+      - key: NEXT_PUBLIC_MAX_IMAGES
+        value: "8"
+      - key: NEXT_PUBLIC_MAX_IMAGE_SIZE_MB
+        value: "10"
+    healthCheckPath: /
+    autoDeploy: true
+
+databases:
+  - name: baz-db
+    databaseName: baz
+    user: baz
+    plan: free
+    region: oregon
+    postgresMajorVersion: "16"
+
+# Redis via Upstash (add as external service)
+# Go to: https://console.upstash.com/redis → Create Database → Free Tier
+# Then add REDIS_URL to baz-api env vars
