@@ -1,0 +1,44 @@
+# Railway configuration for BAZ Marketplace monorepo
+# This defines two services: api and web
+
+[build]
+builder = "NIXPACKS"
+
+[deploy]
+healthcheckPath = "/health"
+healthcheckTimeout = 100
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 10
+
+# Environment variables that apply to all services
+[variables]
+NODE_ENV = "production"
+# These will be set in Railway dashboard:
+# DATABASE_URL, REDIS_URL, SESSION_SECRET, etc.
+
+---
+# API Service
+[services.api]
+source = "apps/api"
+[services.api.build]
+builder = "NIXPACKS"
+[services.api.deploy]
+startCommand = "npm run start"
+healthcheckPath = "/v1/health"
+
+[services.api.variables]
+PORT = "3001"
+
+---
+# Web Service
+[services.web]
+source = "apps/web"
+[services.web.build]
+builder = "NIXPACKS"
+[services.web.deploy]
+startCommand = "npm run start"
+healthcheckPath = "/"
+
+[services.web.variables]
+PORT = "3000"
+NEXT_PUBLIC_API_URL = "https://${{RAILWAY_SERVICE_API}}.railway.app/v1"

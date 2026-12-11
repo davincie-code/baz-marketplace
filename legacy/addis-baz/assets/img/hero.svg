@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#AFD6EC"/><stop offset=".52" stop-color="#DCEEF0"/><stop offset="1" stop-color="#FBE7C9"/></linearGradient>
+<linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FB8BC"/><stop offset="1" stop-color="#C4D6D2"/></linearGradient>
+<linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FAAAE"/><stop offset="1" stop-color="#B7CCC7"/></linearGradient>
+<linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5C6B68"/><stop offset="1" stop-color="#43504E"/></linearGradient>
+<linearGradient id="bus" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F8F8"/><stop offset="1" stop-color="#D8E4E7"/></linearGradient>
+</defs>
+
+<rect width="1200" height="620" fill="url(#sky)"/>
+<circle cx="985" cy="138" r="58" fill="#FDE3AC"/>
+<circle cx="985" cy="138" r="104" fill="#FDE3AC" opacity=".3"/>
+<circle cx="985" cy="138" r="148" fill="#FDE3AC" opacity=".16"/>
+
+<g stroke="#6F8D96" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".75">
+<path d="M150 118q11-11 22 0q11-11 22 0"/><path d="M226 82q9-9 18 0q9-9 18 0"/><path d="M300 140q8-8 16 0q8-8 16 0"/>
+</g>
+
+<path d="M0 322 L110 262 L200 300 L318 232 L424 296 L520 334 Z" fill="url(#hillA)"/>
+<path d="M660 336 L790 274 L886 312 L1002 258 L1108 302 L1200 284 L1200 366 L660 366 Z" fill="url(#hillB)"/>
+<path d="M0 344 L150 306 L300 340 L430 300 L560 338 L700 312 L860 344 L1010 310 L1200 346 L1200 380 L0 380 Z" fill="#C9DAD4"/>
+
+<!-- skyline -->
+<g>
+<rect x="40" y="196" width="74" height="150" fill="#D9E2DF"/><rect x="118" y="230" width="56" height="116" fill="#C6D3D0"/>
+<rect x="180" y="166" width="88" height="180" fill="#E4EAE7"/><rect x="272" y="212" width="64" height="134" fill="#CFDAD7"/>
+<rect x="340" y="146" width="76" height="200" fill="#DDE5E2"/>
+<rect x="600" y="176" width="82" height="170" fill="#DDE5E2"/><rect x="686" y="216" width="58" height="130" fill="#CBD6D3"/>
+<rect x="748" y="150" width="90" height="186" fill="#E5EBE8"/><rect x="842" y="208" width="62" height="128" fill="#CFDAD7"/>
+<rect x="908" y="182" width="80" height="154" fill="#DDE5E2"/><rect x="992" y="220" width="54" height="116" fill="#CBD6D3"/>
+<rect x="1050" y="158" width="86" height="178" fill="#E4EAE7"/><rect x="1140" y="214" width="60" height="122" fill="#CFDAD7"/>
+<!-- tower -->
+<rect x="470" y="86" width="22" height="260" fill="#C3D0CD"/><rect x="462" y="64" width="38" height="26" rx="6" fill="#D5DFDC"/>
+<circle cx="481" cy="60" r="9" fill="#D62828"/>
+<!-- crane -->
+<g stroke="#B4633F" stroke-width="7" fill="none" stroke-linecap="round">
+<path d="M566 346V158M566 158l104 26M566 158l-40 30"/>
+</g>
+</g>
+<g fill="#AFC4C2" opacity=".95">
+<rect x="52" y="212" width="12" height="16" rx="2"/><rect x="72" y="212" width="12" height="16" rx="2"/><rect x="92" y="212" width="12" height="16" rx="2"/>
+<rect x="52" y="240" width="12" height="16" rx="2"/><rect x="92" y="240" width="12" height="16" rx="2"/>
+<rect x="192" y="182" width="13" height="17" rx="2"/><rect x="216" y="182" width="13" height="17" rx="2"/><rect x="240" y="182" width="13" height="17" rx="2"/>
+<rect x="192" y="212" width="13" height="17" rx="2"/><rect x="240" y="212" width="13" height="17" rx="2"/>
+<rect x="192" y="242" width="13" height="17" rx="2"/><rect x="216" y="242" width="13" height="17" rx="2"/>
+<rect x="352" y="164" width="13" height="17" rx="2"/><rect x="378" y="164" width="13" height="17" rx="2"/>
+<rect x="352" y="194" width="13" height="17" rx="2"/><rect x="378" y="194" width="13" height="17" rx="2"/><rect x="378" y="224" width="13" height="17" rx="2"/>
+<rect x="760" y="168" width="13" height="17" rx="2"/><rect x="786" y="168" width="13" height="17" rx="2"/><rect x="812" y="168" width="13" height="17" rx="2"/>
+<rect x="760" y="198" width="13" height="17" rx="2"/><rect x="812" y="198" width="13" height="17" rx="2"/>
+<rect x="920" y="200" width="13" height="17" rx="2"/><rect x="946" y="200" width="13" height="17" rx="2"/><rect x="972" y="200" width="13" height="17" rx="2"/>
+<rect x="1062" y="176" width="13" height="17" rx="2"/><rect x="1088" y="176" width="13" height="17" rx="2"/><rect x="1114" y="176" width="13" height="17" rx="2"/>
+</g>
+
+<!-- road -->
+<path d="M0 392h1200v228H0z" fill="url(#road)"/>
+<path d="M0 392h1200v16H0z" fill="#E6EDE9"/>
+<g stroke="#F3EFE2" stroke-width="8" stroke-linecap="round" stroke-dasharray="52 40" opacity=".8">
+<path d="M40 452h1120"/><path d="M0 556h1200"/>
+</g>
+
+<!-- market stalls -->
+<g>
+<path d="M60 372h330l-26 40H86z" fill="#157347"/><path d="M120 372l-14 40h56l-8-40z" fill="#F5C518"/>
+<path d="M200 372l-8 40h56l-6-40z" fill="#D62828"/><path d="M280 372l-6 40h56l-4-40z" fill="#F5C518"/>
+<rect x="72" y="412" width="306" height="8" rx="4" fill="#5E4A33"/>
+<g fill="#E8A33D"><circle cx="112" cy="404" r="11"/><circle cx="140" cy="404" r="11"/><circle cx="168" cy="404" r="11"/><circle cx="196" cy="404" r="11"/></g>
+<g fill="#D62828"><circle cx="240" cy="404" r="11"/><circle cx="268" cy="404" r="11"/><circle cx="296" cy="404" r="11"/></g>
+<g fill="#2A9D8F"><circle cx="330" cy="404" r="11"/><circle cx="356" cy="404" r="11"/></g>
+<g fill="#6B4A2F" opacity=".85"><rect x="92" y="424" width="58" height="30" rx="4"/><rect x="160" y="424" width="58" height="30" rx="4"/><rect x="228" y="424" width="58" height="30" rx="4"/><rect x="296" y="424" width="58" height="30" rx="4"/></g>
+</g>
+<g>
+<path d="M470 366h340l-28 42H498z" fill="#D62828"/><path d="M540 366l-14 42h60l-8-42z" fill="#F5C518"/>
+<path d="M620 366l-6 42h60l-4-42z" fill="#FFFFFF"/><path d="M700 366l-2 42h56l2-42z" fill="#157347"/>
+<rect x="482" y="408" width="316" height="8" rx="4" fill="#5E4A33"/>
+<g fill="#157347"><circle cx="524" cy="400" r="11"/><circle cx="552" cy="400" r="11"/><circle cx="580" cy="400" r="11"/></g>
+<g fill="#F5C518"><circle cx="624" cy="400" r="11"/><circle cx="652" cy="400" r="11"/><circle cx="680" cy="400" r="11"/></g>
+<g fill="#E8A33D"><circle cx="724" cy="400" r="11"/><circle cx="752" cy="400" r="11"/></g>
+</g>
+
+<!-- minibus -->
+<g transform="translate(842 330)">
+<rect x="0" y="46" width="268" height="118" rx="16" fill="url(#bus)" stroke="#2E3C3A" stroke-width="5"/>
+<rect x="0" y="46" width="268" height="26" rx="12" fill="#157347"/>
+<rect x="18" y="78" width="66" height="44" rx="7" fill="#CFE6F2" stroke="#2E3C3A" stroke-width="4"/>
+<rect x="98" y="78" width="66" height="44" rx="7" fill="#CFE6F2" stroke="#2E3C3A" stroke-width="4"/>
+<rect x="178" y="78" width="66" height="44" rx="7" fill="#CFE6F2" stroke="#2E3C3A" stroke-width="4"/>
+<rect x="236" y="82" width="22" height="52" rx="6" fill="#E4EFF4" stroke="#2E3C3A" stroke-width="4"/>
+<circle cx="58" cy="166" r="27" fill="#20282A"/><circle cx="58" cy="166" r="11" fill="#9FAFB2"/>
+<circle cx="214" cy="166" r="27" fill="#20282A"/><circle cx="214" cy="166" r="11" fill="#9FAFB2"/>
+<text x="134" y="66" font-family="Manrope,Arial,sans-serif" font-size="19" font-weight="800" fill="#fff" text-anchor="middle">BAZ</text>
+</g>
+
+<!-- motorbike -->
+<g transform="translate(640 470)" stroke="#243230" stroke-width="5" fill="none">
+<circle cx="24" cy="56" r="24"/><circle cx="104" cy="56" r="24"/>
+<path d="M24 56l30-34h26l24 34M54 22h26M64 56h30" fill="#157347" stroke-linejoin="round"/>
+<circle cx="64" cy="14" r="12" fill="#C08B5A" stroke-width="4"/>
+</g>
+
+<!-- people -->
+<g fill="#3B4A45">
+<g transform="translate(430 424)"><circle cx="0" cy="0" r="13"/><path d="M-14 18c0-8 6-14 14-14s14 6 14 14v50h-28z"/><rect x="-11" y="66" width="9" height="42" rx="4"/><rect x="2" y="66" width="9" height="42" rx="4"/></g>
+<g transform="translate(470 430)"><circle cx="0" cy="0" r="11"/><path d="M-12 16c0-7 5-12 12-12s12 5 12 12v42h-24z"/><rect x="-9" y="56" width="8" height="36" rx="4"/><rect x="1" y="56" width="8" height="36" rx="4"/></g>
+<g transform="translate(190 462)"><circle cx="0" cy="0" r="12"/><path d="M-13 17c0-7 6-13 13-13s13 6 13 13v44h-26z"/><rect x="-10" y="59" width="9" height="38" rx="4"/><rect x="1" y="59" width="9" height="38" rx="4"/></g>
+</g>
+<g fill="#A9663F">
+<g transform="translate(238 456)"><circle cx="0" cy="0" r="12"/><path d="M-13 17c0-7 6-13 13-13s13 6 13 13v44h-26z"/><rect x="-10" y="59" width="9" height="38" rx="4"/><rect x="1" y="59" width="9" height="38" rx="4"/></g>
+</g>
+
+<!-- foreground crates -->
+<g transform="translate(1030 486)">
+<rect x="0" y="34" width="110" height="70" rx="8" fill="#B07C46"/><rect x="0" y="34" width="110" height="16" rx="8" fill="#96663A"/>
+<circle cx="28" cy="26" r="14" fill="#E8A33D"/><circle cx="58" cy="18" r="16" fill="#D62828"/><circle cx="88" cy="28" r="13" fill="#2A9D8F"/>
+</g>
+</svg>

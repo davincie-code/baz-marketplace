@@ -1,0 +1,279 @@
+// BAZ Marketplace Prisma Schema
+// Run: pnpm --filter @baz/api db:generate && pnpm --filter @baz/api db:migrate dev
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// Enums (matching SQL enums from init-db)
+// ============================================
+
+enum ListingStatus {
+  DRAFT
+  PENDING
+  ACTIVE
+  SOLD
+  EXPIRED
+  REMOVED
+}
+
+enum PricePeriod {
+  NONE
+  DAY
+  MONTH
+}
+
+enum Condition {
+  NEW
+  USED
+}
+
+enum ContactPref {
+  CALL
+  WHATSAPP
+  TELEGRAM
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum TrustTier {
+  NONE
+  PHONE_VERIFIED
+  ACTIVE_SELLER
+  ID_VERIFIED
+}
+
+enum ReportReason {
+  SPAM
+  SCAM
+  INAPPROPRIATE
+  WRONG_CATEGORY
+  MISLEADING
+  SOLD
+  OTHER
+}
+
+enum ReportStatus {
+  PENDING
+  REVIEWED
+  DISMISSED
+  ACTION_TAKEN
+}
+
+enum AreaKind {
+  SUBCITY
+  NEIGHBOURHOOD
+}
+
+// ============================================
+// Models
+// ============================================
+
+model User {
+  id            String      @id @default(cuid())
+  phone         String      @unique @db.Citext
+  name          String?
+  avatarUrl     String?
+  locale        String      @default("en")
+  role          UserRole    @default(USER)
+  trustTier     TrustTier   @default(NONE)
+  isDemo        Boolean     @default(false)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  deletedAt     DateTime?
+
+  // Relations
+  otpCodes         OtpCode[]
+  sessions         Session[]
+  listings         Listing[]
+  favorites        Favorite[]
+  reports          Report[]
+  handledReports   Report[]     @relation("HandledReports")
+  auditLogs        AuditLog[]
+
+  @@index([phone])
+  @@index([role])
+  @@index([isDemo])
+}
+
+model OtpCode {
+  id          String   @id @default(cuid())
+  phone       String   @db.Citext
+  codeHash    String   // bcrypt hash of the 6-digit code
+  expiresAt   DateTime
+  attempts    Int      @default(0)
+  consumedAt  DateTime?
+  ip          String?
+  createdAt   DateTime @default(now())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([phone])
+  @@index([expiresAt])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  userId       String
+  refreshHash  String   @unique // bcrypt hash of refresh token
+  userAgent    String?
+  ip           String?
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Category {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  nameEn    String
+  nameAm    String
+  icon      String
+  sortOrder Int      @default(0)
+  supportsRent Boolean @default(false)
+  isActive  Boolean  @default(true)
+
+  listings Listing[]
+
+  @@index([sortOrder])
+  @@index([isActive])
+}
+
+model Area {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  nameEn      String
+  nameAm      String
+  kind        AreaKind
+  parentId    String?
+  sortOrder   Int       @default(0)
+  isActive    Boolean   @default(true)
+
+  parent      Area?     @relation("AreaHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children    Area[]    @relation("AreaHierarchy")
+  listings    Listing[]
+
+  @@index([kind])
+  @@index([parentId])
+  @@index([sortOrder])
+  @@index([isActive])
+}
+
+model Listing {
+  id            String        @id @default(cuid())
+  slug          String        @unique @db.VarChar(100)
+  userId        String
+  categoryId    String
+  areaId        String
+  title         String        @db.VarChar(70)
+  description   String        @db.Text
+  priceEtb      Int
+  pricePeriod   PricePeriod   @default(NONE)
+  negotiable    Boolean       @default(false)
+  condition     Condition     @default(USED)
+  contactPref   ContactPref   @default(CALL)
+  landmark      String?       @db.VarChar(100)
+  status        ListingStatus @default(DRAFT)
+  isDemo        Boolean       @default(false)
+  viewCount     Int           @default(0)
+  publishedAt   DateTime?
+  expiresAt     DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  // Search vector for full-text search
+  searchVector  Unsupported("tsvector")?
+
+  // Relations
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category      Category      @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  area          Area          @relation(fields: [areaId], references: [id], onDelete: Restrict)
+  images        ListingImage[]
+  favorites     Favorite[]
+  reports       Report[]
+
+  @@index([status, publishedAt(sort: Desc)])
+  @@index([categoryId, status])
+  @@index([areaId, status])
+  @@index([userId])
+  @@index([isDemo])
+  @@index([slug])
+}
+
+model ListingImage {
+  id         String   @id @default(cuid())
+  listingId  String
+  key        String   // S3/MinIO object key
+  width      Int?
+  height     Int?
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  listing    Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@index([listingId])
+  @@index([sortOrder])
+}
+
+model Favorite {
+  userId     String   @db.Citext
+  listingId  String
+  createdAt  DateTime @default(now())
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  listing    Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@id([userId, listingId])
+  @@index([listingId])
+  @@index([createdAt(sort: Desc)])
+}
+
+model Report {
+  id          String       @id @default(cuid())
+  listingId   String
+  reporterId  String
+  reason      ReportReason
+  note        String?      @db.Text
+  status      ReportStatus @default(PENDING)
+  handledBy   String?
+  handledAt   DateTime?
+  createdAt   DateTime     @default(now())
+
+  listing     Listing      @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  reporter    User         @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+  handler     User?        @relation("HandledReports", fields: [handledBy], references: [id], onDelete: SetNull)
+
+  @@index([listingId])
+  @@index([reporterId])
+  @@index([status])
+  @@index([createdAt(sort: Desc)])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  action    String
+  entity    String
+  entityId  String
+  meta      Json?
+  createdAt DateTime @default(now())
+
+  actor     User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([actorId])
+  @@index([entity, entityId])
+  @@index([createdAt(sort: Desc)])
+}

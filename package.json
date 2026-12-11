@@ -1,0 +1,42 @@
+{
+  "name": "baz-marketplace",
+  "version": "0.0.0",
+  "private": true,
+  "description": "BAZ (ባዝ) Marketplace - Addis Ababa classifieds",
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "dev:api": "pnpm --filter api start:dev",
+    "build": "pnpm --filter shared build && pnpm --filter web build && pnpm --filter api build",
+    "build:web": "pnpm --filter web build",
+    "build:api": "pnpm --filter api build",
+    "build:shared": "pnpm --filter shared build",
+    "lint": "pnpm --filter web lint && pnpm --filter api lint && pnpm --filter shared lint",
+    "format": "prettier --write \"**/*.{ts,tsx,json,md,css,html}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,json,md,css,html}\"",
+    "test": "pnpm --filter web test && pnpm --filter api test && pnpm --filter shared test",
+    "test:e2e": "pnpm --filter web test:e2e",
+    "db:generate": "pnpm --filter api db:generate",
+    "db:push": "pnpm --filter api db:push",
+    "db:migrate": "pnpm --filter api db:migrate",
+    "db:seed": "pnpm --filter api db:seed",
+    "db:studio": "pnpm --filter api db:studio",
+    "seed:clear-demo": "pnpm --filter api db:seed:clear-demo",
+    "prepare": "husky install"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "eslint": "^9.0.0",
+    "husky": "^9.0.0",
+    "lint-staged": "^15.0.0",
+    "prettier": "^3.3.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=11.0.0"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "dependencies": {
+    "@prisma/engines": "5.22.0"
+  }
+}
