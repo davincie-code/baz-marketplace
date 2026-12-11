@@ -20,10 +20,8 @@ services:
           name: baz-db
           property: connectionString
       - key: REDIS_URL
-        fromService:
-          name: baz-redis
-          type: redis
-          property: connectionString
+        # Set this manually after creating Upstash Redis
+        sync: false
       - key: SESSION_SECRET
         generateValue: true
       - key: SESSION_COOKIE_NAME
@@ -34,7 +32,7 @@ services:
         value: https://baz-web.onrender.com
       - key: SMS_PROVIDER
         value: console
-      # S3/Storage (add your Cloudflare R2 credentials)
+      # S3/Storage (set these manually after creating Cloudflare R2)
       - key: S3_ENDPOINT
         sync: false
       - key: S3_REGION
@@ -88,6 +86,5 @@ databases:
     region: oregon
     postgresMajorVersion: "16"
 
-# Redis via Upstash (add as external service)
-# Go to: https://console.upstash.com/redis → Create Database → Free Tier
-# Then add REDIS_URL to baz-api env vars
+# NOTE: Redis must be added separately via Upstash (https://console.upstash.com/redis)
+# Then add REDIS_URL to baz-api environment variables in Render dashboard
